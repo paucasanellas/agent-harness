@@ -1,0 +1,7 @@
+name: dependabot
+version: 0.1.0
+description: Configure GitHub Dependabot and manage dependency update workflows.
+license: MIT
+dependencies:
+  apm:
+    - github/awesome-copilot/skills/dependabot#ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b

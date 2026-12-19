@@ -1,0 +1,9 @@
+name: example-nuxt
+version: 0.1.0
+description: Example agent setup for a nuxt project.
+targets: [claude, codex]
+dependencies:
+  apm:
+    - paucasanellas/agent-harness#v0.1.0
+    - paucasanellas/agent-harness/packages/git#v0.1.0
+    - paucasanellas/agent-harness/packages/nuxt#v0.1.0

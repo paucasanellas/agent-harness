@@ -1,0 +1,10 @@
+name: nuxt-ui
+version: 0.1.0
+description: Access official Nuxt UI component documentation through MCP.
+license: MIT
+dependencies:
+  mcp:
+    - name: nuxt-ui
+      registry: false
+      transport: http
+      url: https://ui.nuxt.com/mcp

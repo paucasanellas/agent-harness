@@ -1,0 +1,8 @@
+name: git-workflow
+version: 0.1.0
+description: Purpose-based branch names and conventional Git commits.
+license: MIT
+dependencies:
+  apm:
+    - github/awesome-copilot/skills/conventional-branch#ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b
+    - github/awesome-copilot/skills/git-commit#ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b

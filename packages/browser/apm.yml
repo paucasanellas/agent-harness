@@ -1,0 +1,17 @@
+name: browser
+version: 0.1.0
+description: Browser automation, debugging and performance inspection with Chrome DevTools.
+license: MIT
+dependencies:
+  apm:
+    - github/awesome-copilot/skills/chrome-devtools#ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b
+  mcp:
+    - name: chrome-devtools
+      registry: false
+      transport: stdio
+      command: npx
+      args:
+        - "-y"
+        - chrome-devtools-mcp@1.17.0
+        - --isolated
+        - --no-usage-statistics
