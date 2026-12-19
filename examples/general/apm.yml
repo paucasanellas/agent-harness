@@ -1,8 +1,0 @@
-name: example-general
-version: 0.1.1
-description: Example agent setup for a general project.
-targets: [claude, codex]
-dependencies:
-  apm:
-    - paucasanellas/agent-harness/packages/recommend#v0.1.1
-    - paucasanellas/agent-harness/packages/git#v0.1.1

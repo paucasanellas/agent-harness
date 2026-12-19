@@ -1,7 +1,0 @@
-name: ui-design
-version: 0.1.1
-description: Product-specific interface design and review guidance.
-license: MIT
-dependencies:
-  apm:
-    - github/awesome-copilot/skills/anti-ui-slop#ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b
