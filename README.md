@@ -1,6 +1,6 @@
 # Agent Harness
 
-Two reusable agent skills for configuring and improving coding-agent harnesses with [Agent Package Manager (APM)](https://microsoft.github.io/apm/). Designed for Claude Code and OpenAI Codex, with project-specific tooling installed directly from its upstream sources.
+Reusable agent skills for configuring and improving coding-agent harnesses with [Agent Package Manager (APM)](https://microsoft.github.io/apm/), plus workflow skills that projects install through it. Designed for Claude Code and OpenAI Codex, with project-specific tooling installed directly from its upstream sources.
 
 ## Install once
 
@@ -12,10 +12,10 @@ brew install apm
 
 For other platforms, see the [APM installation guide](https://microsoft.github.io/apm/getting-started/installation/).
 
-Install both skills at user scope so they are available in your projects:
+Install the harness skills at user scope so they are available in your projects:
 
 ```sh
-apm install -g paucasanellas/agent-harness#main --target claude,codex
+apm install -g paucasanellas/agent-harness/skills/harness-setup#main paucasanellas/agent-harness/skills/harness-audit#main --target claude,codex
 ```
 
 APM deploys them under `~/.claude/skills/` for Claude Code and `~/.agents/skills/` for Codex, and records the revision in its user lockfile. Start a new agent session after installing or updating skills.
@@ -41,7 +41,7 @@ Open Claude Code or Codex at the project root and ask:
 
 You can also invoke `/harness-setup` in Claude Code or `$harness-setup` in Codex. The skill inspects the project, reads the [recommended tool catalog](skills/harness-setup/references/tools.md), configures relevant dependencies in the project's `apm.yml` and maintains its shared agent instructions.
 
-The catalog includes Conventional Branch, Git Commit, Nuxt MCP, Nuxt UI MCP, Chrome DevTools, Anti UI Slop and Dependabot. It describes when to use each tool and how to get it from its original source. Add or edit a catalog entry when your recommendations change.
+The catalog includes Conventional Branch, Git Commit, GitHub Pull Requests, GitHub Projects, Documentation, Nuxt MCP, Nuxt UI MCP, Chrome DevTools, Anti UI Slop and Dependabot. It describes when to use each tool and how to get it from its original source. Add or edit a catalog entry when your recommendations change.
 
 ### Audit a harness
 
@@ -50,6 +50,16 @@ Ask:
 > Use harness-audit to review this project's harness for the coding agents and models we use.
 
 You can invoke `/harness-audit` in Claude Code or `$harness-audit` in Codex. The default audit provides findings and proposed changes. Ask it to apply and validate supported improvements when you want implementation. [Audit skill](skills/harness-audit/SKILL.md)
+
+## Workflow skills
+
+Projects install these skills through their own `apm.yml`, like any other catalog entry. Project conventions (language, statuses, naming) take precedence over their defaults.
+
+| Skill | Use it to |
+| --- | --- |
+| [github-pull-requests](skills/github-pull-requests/SKILL.md) | Write, open and squash-merge pull requests that close their issue. |
+| [github-projects](skills/github-projects/SKILL.md) | Write issues and keep a GitHub Projects board current. |
+| [documentation](skills/documentation/SKILL.md) | Organize and maintain agent-facing documentation and decision records. |
 
 ## How APM manages each project's tools
 

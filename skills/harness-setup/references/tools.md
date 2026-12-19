@@ -24,6 +24,38 @@ apm install github/awesome-copilot/skills/git-commit
 
 [Upstream skill](https://github.com/github/awesome-copilot/tree/main/skills/git-commit) · [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
 
+### GitHub pull requests
+
+Write pull requests with a reviewable title and body, link and close their issue, and squash-merge them with a subject that follows the commit convention. Requires the GitHub CLI.
+
+```sh
+apm install paucasanellas/agent-harness/skills/github-pull-requests
+```
+
+[Skill](../../github-pull-requests/SKILL.md)
+
+### GitHub projects
+
+Write actionable issues and keep a GitHub Projects (v2) board current, resolving which board the repository uses from its instructions or its linked project. Requires the GitHub CLI with the `project` scope.
+
+```sh
+apm install paucasanellas/agent-harness/skills/github-projects
+```
+
+[Skill](../../github-projects/SKILL.md)
+
+## Project documentation
+
+### Documentation
+
+Organize agent-facing documentation into an instructions entry file, `docs/` and a decision record, separating always-loaded rules from on-demand documents, and keep it current with each change.
+
+```sh
+apm install paucasanellas/agent-harness/skills/documentation
+```
+
+[Skill](../../documentation/SKILL.md)
+
 ## Framework and component documentation
 
 ### Nuxt MCP
@@ -87,6 +119,8 @@ apm install github/awesome-copilot/skills/dependabot
 ## Example selections
 
 - General Git project: Conventional Branch and Git Commit when those conventions fit.
+- GitHub-hosted project with issues and pull requests: GitHub Pull Requests, plus GitHub Projects when it uses a board.
+- Project with agent-facing documentation in `docs/`: Documentation.
 - Nuxt service: Nuxt MCP, plus the relevant Git tools.
 - Nuxt UI application: Nuxt and Nuxt UI MCP, plus design and browser tooling where applicable.
 - GitHub repository maintenance: Dependabot when dependency updates are in scope.
