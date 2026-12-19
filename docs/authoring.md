@@ -33,7 +33,7 @@ packages/review/
 
 ```yaml
 name: review
-version: 0.1.0
+version: 0.1.1
 description: Code review workflows
 license: MIT
 ```
@@ -88,7 +88,7 @@ For a self-defined server, declare the connection in an APM package. For instanc
 
 ```yaml
 name: my-docs
-version: 0.1.0
+version: 0.1.1
 dependencies:
   mcp:
     - name: nuxt

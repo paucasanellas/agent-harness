@@ -1,5 +1,5 @@
 name: browser
-version: 0.1.0
+version: 0.1.1
 description: Browser automation, debugging and performance inspection with Chrome DevTools.
 license: MIT
 dependencies:

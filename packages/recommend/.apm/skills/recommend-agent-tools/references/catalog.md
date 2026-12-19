@@ -1,16 +1,16 @@
 # Tool catalog
 
-All package references below are from the same release of [agent-harness](https://github.com/paucasanellas/agent-harness). The examples use `v0.1.0`.
+All package references below are from the same release of [agent-harness](https://github.com/paucasanellas/agent-harness). The examples use `v0.1.1`.
 
 | Capability | APM package | Recommend when | Prerequisites |
 | --- | --- | --- | --- |
-| Agent tooling recommendations | `paucasanellas/agent-harness#v0.1.0` | The user wants to discover or manage agent tools | APM |
-| Git workflow | `paucasanellas/agent-harness/packages/git#v0.1.0` | Branches or conventional commits are part of the workflow | Git; `apm compile` for shared naming instructions |
-| Nuxt framework docs | `paucasanellas/agent-harness/packages/nuxt#v0.1.0` | A project depends on `nuxt` or uses Nuxt configuration | Remote HTTPS access; APM MCP approval |
-| Nuxt UI docs | `paucasanellas/agent-harness/packages/nuxt-ui#v0.1.0` | `@nuxt/ui` is present or the user requests it | Remote HTTPS access; APM MCP approval |
-| Browser inspection | `paucasanellas/agent-harness/packages/browser#v0.1.0` | UI debugging, interaction, screenshots or performance inspection is needed | Node.js LTS, npm, Chrome, APM MCP approval |
-| UI design | `paucasanellas/agent-harness/packages/ui-design#v0.1.0` | An interface is being designed, refined or reviewed | Optional network access for public design references |
-| Dependabot | `paucasanellas/agent-harness/packages/dependabot#v0.1.0` | GitHub dependency updates or Dependabot configuration are in scope | GitHub repository access for remote actions |
+| Agent tooling recommendations | `paucasanellas/agent-harness/packages/recommend#v0.1.1` | The user wants to discover or manage agent tools | APM |
+| Git workflow | `paucasanellas/agent-harness/packages/git#v0.1.1` | Branches or conventional commits are part of the workflow | Git; `apm compile` for shared naming instructions |
+| Nuxt framework docs | `paucasanellas/agent-harness/packages/nuxt#v0.1.1` | A project depends on `nuxt` or uses Nuxt configuration | Remote HTTPS access; APM MCP approval |
+| Nuxt UI docs | `paucasanellas/agent-harness/packages/nuxt-ui#v0.1.1` | `@nuxt/ui` is present or the user requests it | Remote HTTPS access; APM MCP approval |
+| Browser inspection | `paucasanellas/agent-harness/packages/browser#v0.1.1` | UI debugging, interaction, screenshots or performance inspection is needed | Node.js LTS, npm, Chrome, APM MCP approval |
+| UI design | `paucasanellas/agent-harness/packages/ui-design#v0.1.1` | An interface is being designed, refined or reviewed | Optional network access for public design references |
+| Dependabot | `paucasanellas/agent-harness/packages/dependabot#v0.1.1` | GitHub dependency updates or Dependabot configuration are in scope | GitHub repository access for remote actions |
 
 ## Composition examples
 

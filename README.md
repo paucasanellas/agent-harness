@@ -17,18 +17,18 @@ From the root of your application repository:
 
 ```sh
 apm init --target claude,codex
-apm install paucasanellas/agent-harness#v0.1.0
+apm install paucasanellas/agent-harness/packages/recommend#v0.1.1
 ```
 
-If the project already has `apm.yml`, keep it and set `targets: [claude, codex]` if both agents are needed. Installing the root package makes the `recommend-agent-tools` skill available. Start a new agent session and ask it to recommend APM tools for the project, or invoke the skill directly using `/recommend-agent-tools` in Claude Code or `$recommend-agent-tools` in Codex.
+If the project already has `apm.yml`, keep it and set `targets: [claude, codex]` if both agents are needed. Installing the recommendation package makes the `recommend-agent-tools` skill available. Start a new agent session and ask it to recommend APM tools for the project, or invoke the skill directly using `/recommend-agent-tools` in Claude Code or `$recommend-agent-tools` in Codex.
 
 ## Available packages
 
-Combine the capabilities your project needs. Each package can be installed independently by using the path in the table after `paucasanellas/agent-harness/` with the release suffix `#v0.1.0`.
+Combine the capabilities your project needs. Each package can be installed independently by using the path in the table after `paucasanellas/agent-harness/` with the release suffix `#v0.1.1`. APM supports composing sibling subdirectory packages, so the repository root contains documentation and each installable package has its own manifest under `packages/`.
 
 | Package path | What it provides | When to use |
 | --- | --- | --- |
-| Repository root | `recommend-agent-tools` skill | Discover and configure relevant tooling |
+| [`packages/recommend`](packages/recommend/apm.yml) | `recommend-agent-tools` skill | Discover and configure relevant tooling |
 | [`packages/git`](packages/git/apm.yml) | `conventional-branch`, `git-commit`, branch naming instructions | General Git workflows |
 | [`packages/nuxt`](packages/nuxt/apm.yml) | `nuxt` MCP server | Nuxt framework documentation |
 | [`packages/nuxt-ui`](packages/nuxt-ui/apm.yml) | `nuxt-ui` MCP server | Projects using Nuxt UI |
@@ -39,7 +39,7 @@ Combine the capabilities your project needs. Each package can be installed indep
 ### General Git project
 
 ```sh
-apm install paucasanellas/agent-harness/packages/git#v0.1.0
+apm install paucasanellas/agent-harness/packages/git#v0.1.1
 apm compile
 ```
 
@@ -50,15 +50,15 @@ The Git package combines upstream conventional branch and commit skills with a s
 After the quick start, install the framework and component documentation tools:
 
 ```sh
-apm install paucasanellas/agent-harness/packages/nuxt#v0.1.0 \
-  paucasanellas/agent-harness/packages/nuxt-ui#v0.1.0
+apm install paucasanellas/agent-harness/packages/nuxt#v0.1.1 \
+  paucasanellas/agent-harness/packages/nuxt-ui#v0.1.1
 ```
 
 For interface design and browser verification, optionally add:
 
 ```sh
-apm install paucasanellas/agent-harness/packages/ui-design#v0.1.0 \
-  paucasanellas/agent-harness/packages/browser#v0.1.0
+apm install paucasanellas/agent-harness/packages/ui-design#v0.1.1 \
+  paucasanellas/agent-harness/packages/browser#v0.1.1
 ```
 
 Review and approve the MCP server definitions as described below. The Nuxt and Nuxt UI servers are hosted HTTPS tools. The browser package uses a pinned Chrome DevTools MCP npm release, an isolated browser profile and disabled MCP usage statistics. It requires Node.js LTS, npm and Chrome. The UI design skill has optional commercial MCP functionality available from its upstream provider, which can be configured independently if desired.
@@ -66,7 +66,7 @@ Review and approve the MCP server definitions as described below. The Nuxt and N
 ### GitHub dependency maintenance
 
 ```sh
-apm install paucasanellas/agent-harness/packages/dependabot#v0.1.0
+apm install paucasanellas/agent-harness/packages/dependabot#v0.1.1
 ```
 
 The Dependabot skill helps configure `.github/dependabot.yml` and manage updates. Repository permissions and optional GitHub integrations are managed independently by the agent or GitHub CLI.
@@ -77,13 +77,13 @@ The same installation can be expressed declaratively. Here is a small example fo
 
 ```yaml
 name: example-app
-version: 0.1.0
+version: 0.1.1
 targets: [claude, codex]
 dependencies:
   apm:
-    - paucasanellas/agent-harness#v0.1.0
-    - paucasanellas/agent-harness/packages/git#v0.1.0
-    - paucasanellas/agent-harness/packages/nuxt#v0.1.0
+    - paucasanellas/agent-harness/packages/recommend#v0.1.1
+    - paucasanellas/agent-harness/packages/git#v0.1.1
+    - paucasanellas/agent-harness/packages/nuxt#v0.1.1
 ```
 
 Run `apm install` from the directory containing the manifest. See the [general](examples/general/apm.yml), [Nuxt](examples/nuxt/apm.yml) and [Nuxt UI](examples/nuxt-ui/apm.yml) examples for complete starter manifests. Replace their metadata and select the needed packages before using them in your project.
@@ -132,7 +132,7 @@ Release tags in the toolkit are fixed references. To upgrade one package, change
 The recommendation skill is also useful across projects:
 
 ```sh
-apm install -g paucasanellas/agent-harness#v0.1.0 --target claude,codex
+apm install -g paucasanellas/agent-harness/packages/recommend#v0.1.1 --target claude,codex
 ```
 
 APM stores the user manifest and lockfile under `~/.apm/` by default, deploying the skill to `~/.claude/skills/` and `~/.agents/skills/`. For globally installed packages with shared instructions, run `apm compile -g` as appropriate for the user's existing configuration. Keep framework-specific tools in the relevant projects for reproducibility. See [choose your harnesses](https://microsoft.github.io/apm/consumer/choose-harnesses/).

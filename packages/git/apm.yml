@@ -1,5 +1,5 @@
 name: git-workflow
-version: 0.1.0
+version: 0.1.1
 description: Purpose-based branch names and conventional Git commits.
 license: MIT
 dependencies:

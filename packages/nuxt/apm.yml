@@ -1,5 +1,5 @@
 name: nuxt
-version: 0.1.0
+version: 0.1.1
 description: Access official Nuxt framework documentation through MCP.
 license: MIT
 dependencies:
