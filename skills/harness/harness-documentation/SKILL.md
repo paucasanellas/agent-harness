@@ -1,9 +1,9 @@
 ---
-name: documentation
+name: harness-documentation
 description: Organize, write and maintain a project's agent-facing documentation (CLAUDE.md or AGENTS.md, docs/, README and decision records), deciding what is always loaded and what is read on demand. Use when creating or reorganizing docs/ or the agent instructions, writing or editing a document, recording a technical decision, or finishing a change that may leave documentation out of date.
 ---
 
-# Documentation
+# Harness documentation
 
 Keep the rules an agent needs in small, single-purpose documents, load only what almost every task needs, and update them in the same change as the behavior they describe. A project's own documentation conventions take precedence over these defaults.
 
